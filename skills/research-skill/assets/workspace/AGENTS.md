@@ -1,10 +1,10 @@
 # Research Workspace
 
-## Objective and Scope
+## Purpose and Task Entry Point
 
-- Research question: [Confirmed question.]
-- Deliverable and acceptance criteria: [What the user needs and how it will be assessed.]
-- Fixed choices and protected inputs: [Selected data, models, methods, and constraints.]
+- Workspace purpose: [Overall research area or study.]
+- Current objective, scope, and acceptance criteria: `PROMPT.md`, Section 2.
+- Protected resources: [Preservation rules that apply throughout the workspace.]
 
 ## Workspace Map
 
@@ -12,6 +12,7 @@
 - Data, model artifacts, and simulator inputs: [Actual local or external paths.]
 - Generated run outputs: [Ignored run directory.]
 - Selected report figures: [PDF figure directory.]
+- User prompts and current requirements: `PROMPT.md`.
 - Project memory: `memory.md`.
 - Research record: [Primary English agent-record path.]
 - Reader-facing report: [Report directory and entry point.]
@@ -20,14 +21,14 @@
 
 - Interpreter and required tools: [Verified executables or environments.]
 - Authorized resources: [Host, scheduler or devices, concurrency, memory, and other limits.]
-- Budget and stopping conditions: [Confirmed limits and conditions.]
+- Task-specific allocations, budget, and stopping conditions: `PROMPT.md`, Section 2.
 - Reproduction and validation commands: [Commands relevant to this study.]
 
 ## Working Conventions
 
-Read this file, `memory.md`, and the research record's current-state summary when starting or resuming work. Verify live job state before continuing an interrupted operation.
+Read this file, the current requirements in `PROMPT.md`, `memory.md`, and the research record's current-state summary when starting or resuming work. Capture unrecorded user messages and reconcile the requirements before acting. Verify live job state before continuing an interrupted operation.
 
-Keep operating requirements and workspace entry points in this file, durable knowledge and decision rationale in `memory.md`, and current status and dated experiment history in the research record. Save user-requested memories in the file matching their purpose. Keep each fact in one place and link to its evidence. Maintain these records in English and keep them eligible for Git.
+Keep original user messages and their current requirements summary in `PROMPT.md`, reusable operating conventions and entry points in this file, durable knowledge in `memory.md`, and current status and dated experiment history in the research record. Give each derived requirement or fact one primary home and link to its source. Preserve original prompts in their original language; maintain summaries and other guidance in English. Keep these records eligible for Git and free of secrets.
 
 Keep maintained source, authored configurations, report sources, and selected report figures separate from generated outputs. Route generated CSV/JSON results, manifests, logs, checkpoints, and caches to ignored locations. Preserve original data and evidence required to reproduce current conclusions.
 

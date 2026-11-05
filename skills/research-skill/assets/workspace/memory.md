@@ -2,7 +2,7 @@
 
 ## User Context and Decisions
 
-[Retain project-specific context the user asks to remember and settled choices with their rationale. Link to operating requirements in AGENTS.md.]
+[Retain durable project context the user asks to remember and decision rationale. Link to current task requirements in PROMPT.md and operating conventions in AGENTS.md.]
 
 ## Established Knowledge
 

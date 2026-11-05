@@ -2,7 +2,7 @@
 
 ## Current State
 
-- Active subtask: [Current question within the scope defined in AGENTS.md.]
+- Active subtask: [Current question within the scope summarized in PROMPT.md.]
 - Current findings: [Evidence pointers and links to established knowledge in memory.md.]
 - Running work: [Host, job identifier, output path, last checked state and time, and next check.]
 - Open decisions and limits: [Uncertainty, blockers, and remaining resources.]
