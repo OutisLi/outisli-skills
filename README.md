@@ -7,9 +7,10 @@ Personal skills for conducting, understanding, and documenting research, learnin
 - [tutorial-skill](skills/tutorial-skill/SKILL.md): learn the necessary concepts while working through a technical task, one manageable step at a time.
 - [session-export](skills/session-export/SKILL.md): create a handover prompt you can paste directly into a fresh agent conversation, preserving the task and verified state without carrying over unsupported guesses.
 - [working-report](skills/working-report/SKILL.md): write and maintain a research report in English and LaTeX by default, and review a manuscript or prepare reviewer replies on request.
+- [paper-writing](skills/paper-writing/SKILL.md): write, tighten or shorten a scientific paper and build its figures, so each paragraph makes one point, each claim stays inside its evidence, and each panel carries the same argument.
 - [monitor-skill](codex-skills/monitor-skill/SKILL.md), Codex only: estimate job duration, use bounded waits, advance independent work, and verify results before continuing.
 
-Research uses working-report for its final report. Paper reading and report writing can draw on tutorial methods to explain unfamiliar concepts. The root `AGENTS.md` is a backup of personal instructions and is not installed.
+Research uses working-report for its final report, which also covers manuscript review and reviewer replies; paper-writing covers how to draft, tighten and illustrate the manuscript itself. Paper reading and report writing can draw on tutorial methods to explain unfamiliar concepts. The root `AGENTS.md` is a backup of personal instructions and is not installed.
 
 ## Install
 
@@ -45,6 +46,7 @@ Use article-reading to help me understand this paper: [link or file].
 Use tutorial-skill to teach me what I need to complete [task].
 Use session-export to prepare a handover I can paste into a fresh agent conversation.
 Use working-report to develop this ongoing study into a clear research report.
+Use paper-writing to write or tighten a manuscript section, shorten a draft, or rebuild a figure from its data.
 Use monitor-skill in Codex to follow [job] and continue when its result is verified.
 ```
 
