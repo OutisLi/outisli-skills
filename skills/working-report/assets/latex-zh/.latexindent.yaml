@@ -8,7 +8,9 @@ modifyLineBreaks:
     removeSentenceLineBreaks: 1
     textWrapSentences: 0
     sentencesFollow:
-      other: '[。！？][”’」』）]*'
+      # Decimal points in prose and TeX dimensions stay inside their numeric literals.
+      fullStop: 0
+      other: '\.(?![0-9])|[。！？][”’」』）]*'
     sentencesBeginWith:
       other: '[\p{Han}“‘「『（0-9]'
     sentencesEndWith:

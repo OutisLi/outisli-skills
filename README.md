@@ -1,12 +1,12 @@
 # OutisLi Skills
 
-Personal skills for conducting, understanding, and documenting research, learning through technical work, and continuing tasks across conversations. The shared collection works with Codex, Claude Code, Cursor, and other agents that support Agent Skills. The agent follows your language in conversation.
+Personal skills for conducting, understanding, and documenting research, learning through technical work, and continuing tasks across conversations. The shared collection works with Codex, Claude Code, Antigravity, Cursor and other agents that support Agent Skills. The agent follows your language in conversation.
 
 - [research-skill](skills/research-skill/SKILL.md): carry out a study in an organized workspace, validate experiments, maintain project memory and experiment records, and produce a working report.
-- [article-reading](skills/article-reading/SKILL.md): understand a paper's problem, method, evidence, and useful implications from a file, link, identifier, or excerpt.
+- [article-reading](skills/article-reading/SKILL.md): discover and compare papers, check which sources support a claim, or work through a paper's methods and results.
 - [tutorial-skill](skills/tutorial-skill/SKILL.md): learn the necessary concepts while working through a technical task, one manageable step at a time.
 - [session-export](skills/session-export/SKILL.md): create a handover prompt you can paste directly into a fresh agent conversation, preserving the task and verified state without carrying over unsupported guesses.
-- [working-report](skills/working-report/SKILL.md): maintain a coherent research report with clear explanations, data plots, and explanatory figures, using English and LaTeX by default.
+- [working-report](skills/working-report/SKILL.md): write and maintain a research report in English and LaTeX by default, and review a manuscript or prepare reviewer replies on request.
 - [monitor-skill](codex-skills/monitor-skill/SKILL.md), Codex only: estimate job duration, use bounded waits, advance independent work, and verify results before continuing.
 
 Research uses working-report for its final report. Paper reading and report writing can draw on tutorial methods to explain unfamiliar concepts. The root `AGENTS.md` is a backup of personal instructions and is not installed.
@@ -17,7 +17,7 @@ Research uses working-report for its final report. Paper reading and report writ
 npx skills add https://github.com/OutisLi/outisli-skills/tree/main/skills --global --skill '*'
 ```
 
-Select the agents you use for the shared collection. For Codex, also install the Codex-only skills:
+Select the agents you use for the shared collection. Selecting Antigravity installs the skills for both the app and the `agy` CLI. Codex users can also install the Codex-only collection with the following command.
 
 ```bash
 npx skills add https://github.com/OutisLi/outisli-skills/tree/main/codex-skills --global --skill '*' --agent codex

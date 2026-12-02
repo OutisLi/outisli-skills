@@ -2,87 +2,44 @@
 name: article-reading
 description: >-
   Help a reader understand, evaluate, and use research papers, especially in
-  science, engineering, mathematics, and computing. Use for a paper walkthrough,
-  an unfamiliar method or result, a relevance assessment, or a comparison of
-  papers. Adapt to the reader's knowledge and purpose, explain the core argument
-  from first principles, and connect claims to evidence. Accept files, links,
-  identifiers, or excerpts; a PDF upload is not required.
+  science, engineering, mathematics, and computing. Use for paper walkthroughs,
+  relevance assessments, explanations of methods and results, literature searches,
+  citation checks and synthesis across papers. Connect claims to source evidence.
+  Accept files, links, identifiers, titles and excerpts.
 ---
 
 # Article Reading
 
-Help the reader understand what problem a paper addresses, how its central idea works, what its evidence establishes, and what they can use. Optimize for useful understanding at the requested depth across research disciplines. Use this skill on its own or draw on `tutorial-skill` for prerequisite teaching within the reading task.
+Help the reader answer a question from the paper itself. Work from the objects and assumptions the authors start with, through the reasoning or measurement they use, to the conclusion that follows.
 
-## Establish the Reading Goal
+## Choose the Source and Depth
 
-Use the conversation to establish the reader's starting knowledge and purpose: assessing relevance, understanding a mechanism, following a derivation, reproducing a result, or adapting an idea. Calibrate the prerequisites of this paper, rather than rating the reader's expertise in an entire field.
+Use the reader's purpose to decide where to start. A question about an equation calls for that equation and its prerequisites. A relevance assessment calls for the central claim and the conditions it covers. For an open-ended walkthrough, identify the idea that unlocks the paper and explain it at the depth needed for the task. Honor a requested complete walkthrough, paper order or translation.
 
-Before a substantial explanation, briefly ask about whichever of the starting point and target depth is genuinely missing. Use natural questions and accept plain descriptions. A degree, job title, or familiarity with one field does not establish knowledge of a neighboring field. While awaiting calibration, inspect the source and give a short, accessible orientation. If the user delegates the choice of depth, start with the central mechanism and the evidence needed to judge it, then adapt from their response.
+Before a substantial explanation, use the conversation to establish the reader's relevant knowledge and intended use. Ask briefly about either when it is missing. While awaiting an answer, inspect the paper and offer a short orientation. If the user delegates the choice, start with the central mechanism and the evidence needed to judge it. For a search or bibliography request, start from the stated topic or claim.
 
-Honor a focused question directly. For an open-ended reading request, identify the main contribution and begin explaining the concept that unlocks it. For a requested complete review or walkthrough, cover the full requested scope with detail proportional to its importance.
+Identify the paper and version from a file, link, DOI, preprint identifier, title or excerpt. For discovery, citation verification or a review of the literature, use [Find and verify literature](references/literature-search.md). Read the sections on which the answer depends. If a decisive passage is missing from the supplied material, look for it in the full text, supplement or another version. State which source supports the answer and which point remains unverified. Inspect a rendered equation, figure or table when extraction hides a sign, axis, grouping or other consequential detail.
 
-## Establish What Can Be Read
+## Reconstruct the Argument
 
-Accept a local file, accessible paper page, DOI, preprint identifier, title, or excerpt. Resolve the actual paper and version using the available tools. Identify the paper briefly; include bibliographic details when they help distinguish it. When several works match and the choice matters, clarify the identity.
+State the question precisely enough for the reader to recognize what an answer would establish. Identify the objects, quantities or proposition and the conditions held fixed. Follow the paper's decisive step. In a proof, show which assumption licenses the key implication. In an observational result, connect the measured quantity and case selection to the claim. In a method paper, explain the limitation of the relevant baseline, what the construction changes and why that change could matter.
 
-Read the source before attributing details to it. Inspect enough of the methods, results, and relevant supporting material to follow the central argument; selective explanation still requires checking its basis. Open a figure or table visually when its axes, structure, or formatting carry information that text extraction misses. Check ambiguous equations against the rendered source.
+Use the paper's notation. Define each new symbol, its role, and any unit, shape, domain or boundary condition that matters for the step. For an algorithm, trace one representative input through the operation to its output. For a derivation, explain why the transformation is valid and how its result answers the question. Expand the algebra or give short pseudocode when it helps the reader use the idea.
 
-If only an abstract, excerpt, or inaccessible link is available, state that coverage limit and explain what the accessible material supports. Seek the missing source when it affects the answer. Distinguish information absent from the paper from information not found in the material inspected.
+When a prerequisite blocks understanding, connect it to something the reader already knows. Use `tutorial-skill` when available, carrying forward the reader's goal, baseline, chosen pace and the passage under discussion. Explain only the missing relationship, then show what the reader can now interpret in the paper. If the explanation still fails, locate the first unclear step and change the representation. A small worked case or diagram is useful when its assumptions are clear to the reader.
 
-## Explain the Argument at the Reader's Level
+Attribute historical motivation to the authors when they document it. When reconstructing a design rationale, identify it as an inference and explain which feature of the problem makes the choice plausible. Keep source claims, background knowledge and your suggestions distinguishable in ordinary prose.
 
-Organize the explanation around the dependencies of the idea. Follow paper order when useful or requested. The following questions guide the reading; use the ones that matter, without turning them into a fixed output template.
+## Determine What the Evidence Supports
 
-- What is the precise question? Identify the relevant objects, inputs, outputs, objective or proposition, and constraints. For an empirical study, name what is measured and what relationship is being investigated.
-- What would the simplest relevant baseline do? Explain the concrete limitation the paper addresses and the conditions under which that limitation appears.
-- What changes in this work? Separate the central insight from standard machinery and supporting implementation choices. Explain how the proposed change is supposed to address the limitation.
-- What makes the method valid? Separate definitions, assumptions, established laws, approximations, and deductions. Identify the assumption or logical step on which the result depends, including where it may fail.
-- What evidence tests the claim? Connect a decisive result, comparison, experiment, or proof to the specific question it answers.
+Trace the claim to the proof, measurement or comparison the authors actually present. For a reported improvement, retain the baseline, denominator when relevant, conditions, metric and uncertainty that give the number meaning. For a theoretical guarantee, match its hypotheses and quantifiers to the proposed use. Where the same evidence fits several explanations, identify the observation, comparison or counterexample that would distinguish them.
 
-Reconstruct a useful design rationale from the problem and constraints: why a reasonable researcher might consider this change, and what alternatives remain. Present this as an explanatory reconstruction unless the authors document their motivation. A plausible rationale does not establish their historical thought process, and a design choice need not be uniquely forced by first principles.
+Make a criticism only when it affects an inference the reader needs. Point to the evidence, explain the consequence for that claim and state what would resolve the concern. Check leakage, dependence, selection effects, numerical convergence or missing controls when they could produce the reported result. Attribute findings as reported until independently reproduced. Describe unreported procedures as unknown, an untested regime as open, and novelty as the authors' claim until the relevant prior work has been checked.
 
-When an unfamiliar concept, formula, or method blocks progress, use `tutorial-skill` if it is available: read its instructions and apply the prerequisite-peeling and adaptive teaching guidance relevant to that gap. Carry forward the reader's established knowledge, target depth, the paper's notation, and the exact passage or result being explained. Keep the paper-reading goal and evidence distinctions in force throughout the explanation.
+When reading several papers, organize the synthesis around the reader's question. Compare the assumptions, definitions and evidence for each answer. Align datasets, metrics and budgets where results are compared. Identify shared data or models and explain whether an apparent disagreement survives matching the conditions. Preserve each source's identity, including substantive differences between versions. Use a table when the reader needs to compare several cases on the same dimensions.
 
-For a simple definition, or when the companion skill is unavailable, use the teaching guidance here directly. Step back to the nearest prerequisite the reader understands, then name the concrete objects and explain their relationship before introducing formal notation. A small worked example, a limiting case, or a diagram can make the mechanism visible; identify an invented example as an illustration and preserve the method's essential assumptions.
+## Put the Result to Use
 
-For equations, define new symbols and their roles, with units, shapes, domains, or boundary conditions when relevant. Explain why an important transformation is valid and what the result means. Expand algebra only when it supports the reader's goal. For algorithms, track what enters, what changes, and what leaves; short pseudocode is useful when it reveals a mechanism that prose obscures.
+Connect the conclusion to what the reader wants to do. For transfer, identify the premise that must hold in the new setting and the smallest check that would test it. For reproduction, recover the procedure, inputs, versions and evaluation conditions from the paper, supplement or linked implementation. Keep proposed defaults distinct from reported settings. For a research opportunity, explain what new question it opens and which evidence and prior-work comparison would establish a contribution. Running experiments or changing project files requires the corresponding user request.
 
-Keep each teaching unit small enough to close one meaningful gap. Connect the explanation back to the specific equation, method choice, or result that required it, and show what the reader can now interpret before resuming the paper's argument. Trust stated prerequisites provisionally. If the reader remains confused, locate the earliest unclear object or transition and change the representation. A guiding question helps when the reader has enough foundation to reason; an explanation helps when that foundation is missing.
-
-## Separate Claims, Evidence, and Interpretation
-
-Make the source of important statements clear in ordinary prose: what the paper reports, what comes from background knowledge or another source, and what you infer or suggest. Mark a shift to background, inference, or advice explicitly when it could otherwise be mistaken for the paper's content. A reported result is not an independently reproduced result.
-
-Keep citations useful and light. Link the paper on identification and cite the relevant figure, equation, section, or source near a quantitative, disputed, or otherwise consequential claim. Give page numbers when they help the reader locate material or are requested; distinguish PDF and printed numbering if necessary. Avoid attaching a locator to every explanatory sentence.
-
-Select results for their evidential value. Explain what was compared, under which conditions, what the metric measures, and what the result supports or leaves unresolved. Retain the denominator, baseline, uncertainty, and evaluation setting needed to interpret a reported improvement.
-
-Apply criticism to the actual claim and study design. Inspect relevant threats such as mismatched baselines or budgets, leakage or dependence, insufficient controls, selection effects, numerical convergence, approximation error, and the gap between a theoretical guarantee and its tested conditions. A missing analysis matters when it prevents a specific conclusion, not merely because it would appear on a generic review checklist.
-
-Attribute novelty claims to the authors unless the relevant prior work has been checked. Read primary prior work when a novelty judgment or apparent contradiction affects the user's decision. Separate a demonstrated weakness from an untested regime or an interesting extension; the latter two are not established defects.
-
-## Make the Reading Useful
-
-Connect the paper to the user's stated research or practical goal. Identify the reusable idea, the assumptions that must transfer, and the parts specific to the paper's setting. When useful, propose a small discriminating experiment with a baseline and an observable outcome that would support or challenge the idea. Label that proposal as a suggestion rather than a validated application.
-
-For reproduction or implementation goals, recover the needed data, preprocessing, objective, algorithm, parameters, boundary conditions, evaluation procedure, and compute requirements as applicable. Inspect supplements or linked code to close important gaps and identify their version when it matters. Keep reported settings separate from your proposed defaults. Reading alone does not authorize launching experiments or modifying a project.
-
-For research opportunities, explain the mechanism behind a plausible limitation, the conditions likely to expose it, and the evidence needed to investigate it. Treat publication potential as a hypothesis requiring a substantive contribution and prior-work comparison, rather than a property of any missing experiment.
-
-Recommend further reading only when it resolves a concrete dependency or changes a research decision. Point to the specific part worth reading and explain why.
-
-## Read Several Papers Together
-
-Establish each paper's contribution and supporting evidence, then compare along dimensions relevant to the user's question. Align problem definitions, assumptions, data, metrics, and computational budgets before comparing outcomes. Preserve a distinct identity for each paper when attributing claims.
-
-Explain which ideas complement one another and whether apparent disagreements reflect different settings, definitions, or actual conflicting evidence. A compact comparison table is useful when it reveals those distinctions. Suggest a reading order from conceptual dependencies and relevance; build a survey outline when the user wants a survey.
-
-## Conversation and Completion
-
-Match the user's language and use plain, declarative explanations. In Chinese, pair an unfamiliar technical term with its standard English name on first use when that helps the reader recognize it in the paper. Keep the explanation in chat; create notes, slides, or other reading artifacts when requested.
-
-Lead with a short orientation, then explain enough of the mechanism and evidence to make it useful. Adjust depth as the reader asks for a faster overview, a concrete example, a derivation, or a closer critique. In an interactive walkthrough, pause at a natural conceptual boundary where the reader's response will shape the next explanation. Complete an explicitly requested one-shot deliverable without introducing artificial continuation gates.
-
-Translate passages when translation is requested or wording itself needs attention. Select figures and equations for what they explain; enumerate every item only when comprehensive coverage serves the request. If a requested item is absent, say so briefly and continue with the available evidence.
-
-Close when the requested reading goal is met. State the usable understanding, the decisive evidence and its limits, and the next useful decision if one remains. Ask a follow-up only when its answer would materially improve what happens next.
+Use the user's language and deliver the explanation in chat by default. In Chinese, pair an unfamiliar technical term with its standard English name when that helps locate it in the paper. Link the paper and cite the relevant equation, figure, table or section beside consequential claims. Give page numbers when useful or requested and state the numbering convention when necessary. Pause at meaningful boundaries for a section-by-section explanation and cover the agreed scope in one reply for one-shot delivery. Close with the usable conclusion, its limits and any source or next action that changes the reader's decision. Create a separate reading artifact when requested.

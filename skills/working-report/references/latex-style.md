@@ -70,7 +70,7 @@ For Chinese, add `\addbibresource{references.bib}` in the preamble and `\printbi
 
 Add `\input{chap/si}` when the report has supplementary material. That file calls `\beginsupplement` once, followed by an unnumbered SI heading in the report's language and its sections. This resets section, equation, figure, and table numbering to the S-prefixed series and gives their hyperlinks distinct targets. Split long SI sections into additional files under `chap/` as needed.
 
-Use PDF figure files in `\includegraphics` by default. Keep the separate figure requirement: Times New Roman inside figures, with readable text at the final insertion size. PNGs and other formats may accompany the PDF as previews or auxiliary outputs.
+Use PDF figure files in `\includegraphics` by default. Size them to the intended text or column width. Keep TeX labels stable as float numbers change and cite supporting SI displays from the relevant main-text passage.
 
 ## Research Status Labels
 
@@ -115,7 +115,9 @@ This example shows the table structure. Replace its placeholder headings and ent
 
 ## Formatting and Build
 
-Use the selected template's `.latexindent.yaml` for one complete prose sentence per source line. The Chinese configuration recognizes Chinese sentence punctuation as well as English punctuation. Format authored `.tex` files, then build from the report directory:
+Use the selected template's `.latexindent.yaml` for one complete prose sentence per source line. The Chinese configuration also recognizes Chinese sentence endings. Preview a new formatter version or project configuration on a copy of representative text and floats. Compare the formatted source for intact decimal dimensions, macro arguments, comments and paragraph boundaries. Apply the checked settings to authored files, including nested chapters. Regenerate numerical fragments from their source scripts and preserve bundled third-party files unchanged.
+
+Build from the report directory after regenerating any result inputs used by the manuscript. For the starter layout:
 
 ```bash
 mkdir -p build
@@ -124,4 +126,6 @@ latexmk -interaction=nonstopmode -halt-on-error main.tex
 cp build/main.pdf main.pdf
 ```
 
-The selected `.latexmkrc` chooses pdfLaTeX for English or XeLaTeX for Chinese; retain that engine choice when building. Chinese reports require CTEX, Fandol, NewTX, `biblatex-gb7714-2015`, and Biber from the TeX installation. For the arXiv layout, also format `arxiv-style.tex`; the report's entry point and final PDF remain `main.tex` and `main.pdf`. Include authored `.tex` files in nested chapter directories in formatting. Preserve the bundled third-party files unchanged. Let the build tool run BibTeX for English or Biber for Chinese when references are present, and retain intermediate files between build passes. Inspect the rendered title, abstract, contents, headings, tables, captions, SI numbering, and hyperlinks after the build. Check mixed Chinese/Latin text, embedded fonts, and missing-glyph warnings in Chinese reports.
+The selected `.latexmkrc` chooses pdfLaTeX for English or XeLaTeX for Chinese. Chinese reports require CTEX, Fandol, NewTX, `biblatex-gb7714-2015` and Biber. For arXiv, also format `arxiv-style.tex` and use `main.tex` and `main.pdf` as the report filenames. Let `latexmk` run the matching bibliography tool when needed and retain intermediate files between passes.
+
+Inspect the PDF in page order, including the abstract, contents, captions, tables, SI references and bibliography. Use the build log and the first-citation page to diagnose a stranded float. Place the float near its text, adjust the source figure's aspect ratio or split an oversized display while preserving type size. Use `pdffonts` on a figure PDF to check the embedded font names and `pdftoppm` on the finished report to inspect labels at the actual insertion size. Check the rendered mathematical signs, mixed-language glyphs and links after the change.

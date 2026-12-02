@@ -34,4 +34,4 @@ Keep maintained source, authored configurations, report sources, and selected re
 
 Use `bak/` for useful superseded material and `trash/` for disposable material retained temporarily. Check exact targets, dependencies, and active jobs before cleanup. Keep both directories outside routine searches and Git.
 
-Use `working-report` for the formal report, including its independent review. Keep scientific findings and limitations in the report; keep operational history in the research record. Prefer PDF figures in the report.
+Use `working-report` to write and verify the formal report. Keep scientific findings and limitations in the report, and operational history in the research record. Prefer PDF figures in the report.

@@ -28,7 +28,7 @@ Create categories when they have content. Keep each artifact in one canonical lo
 
 Keep generated simulation output under `results/<run-id>/`, even when the maintained simulator inputs live in `simulations/`. Put model implementations in `src/` and selected weight files in `models/`. This keeps useful source files separate from bulk outputs.
 
-Use `working-report`'s internal report layout under `reports/`: a thin `main.tex`, chapter files in `chap/`, compilation output in `build/`, and final `main.pdf` beside the entry point. Reference selected PDFs from `figures/` through paths that resolve from the report directory.
+Keep the reader-facing report and SI under `reports/`. Use `working-report` for the internal layout and figure embedding in the requested format. Resolve paths to the selected figures from the report directory.
 
 ## Maintain the Workspace Records
 

@@ -2,128 +2,79 @@
 name: working-report
 description: >-
   Write and maintain formal reports for ongoing research, using English and
-  LaTeX by default. Use for working papers and research reports that explain
-  the study, document evidence, and identify open questions. Make the main
-  text understandable through clear explanations, data plots, and explanatory
-  figures. Explain complex supporting tools in supplementary information and
-  keep execution history in separate
-  agent notes.
+  LaTeX by default. Explain the study and its evidence through accessible
+  prose, equations and figures. Use also for an explicitly requested
+  manuscript review, re-review or response to reviewer comments.
 ---
 
 # Working Report
 
-Write a self-contained report of what the study establishes and what remains open. Make it suitable to share with an advisor or collaborator. Combine concise prose, equations, data plots, and explanatory figures so the reader can follow the argument with little reconstruction. Let the explanation and evidence determine its length.
+Write a self-contained account that lets a reader follow how the study reaches its answer and judge where that answer holds. For an explicit review or reply, start at [Requested manuscript review and reviewer responses](#requested-manuscript-review-and-reviewer-responses).
 
-## Set the Scope and Read the Sources
+## Establish the Question and Its Evidence
 
-Default to English and LaTeX. Follow the user's requested language and format, including Markdown. Determine the research question, current stage, report scope, available materials, and target file from the conversation and workspace. Ask about missing information that would change the report. Keep edits in the requested report and its supporting files; a separate publication manuscript needs its own editing request.
+Identify the question, the readers, what they need to understand and the deliverable in scope. Use the current draft on disk and the workspace requirements. Default to English and LaTeX and follow the user's requested language and format, including Markdown. For a LaTeX report, select the language template and shared table style before drafting. English defaults to `wlscirep`, with an arXiv layout on request. Chinese uses `ctexart` and XeLaTeX. See [LaTeX templates and table style](references/latex-style.md).
 
-Read the relevant report, project instructions, current code and tests, experimental records, results, and literature. Use implementation and tests as evidence for software behavior, raw data or validated analyses for empirical findings, and primary literature for borrowed claims. Establish novelty against verified prior work and performance against appropriate measurements. Keep the source paths or identifiers needed to recheck important statements.
+State the answer the available work establishes and what makes it follow. A theoretical result depends on its premises and derivation. An observational finding depends on what was measured, how cases were selected and under what conditions. A method comparison depends on a defined baseline and a fair comparison protocol. Use the evidence appropriate to the claim, including source code for implementation, tests for observed behavior, original measurements for empirical results and verified prior work for novelty or external comparison. For scientific references, read the relevant passage, reuse verified bibliography entries and cite the source beside the claim it supports. Use `article-reading` for discovery or close reading.
 
-Write from available evidence. Run additional analyses or experiments within the user's requested scope. Describe pending research by its purpose and current status.
+Keep attempts, commands, errors, pending operations and evidence paths in one English agent record. Reuse the existing record or keep `agent-notes.md` beside the report. Include software, hardware or implementation details in the report where they matter for interpretation or reproduction.
 
-## Separate the Report From Agent Notes
+## Organize the Argument for the Reader
 
-The report and its supplementary information (SI) contain the science: motivation, necessary foundations, formulation, methods, setup, results, interpretation, limitations, hypotheses, and planned investigations.
+Order the sections by what the reader must understand to reach the conclusion. In the abstract, give the question, approach, decisive result and its scope, including the numbers or theoretical relation needed to judge it. Follow the specified length convention when one is supplied. Use the introduction to explain why the question matters, which gap or competing account motivates the work and how the results address it.
 
-Keep execution history in one agent-facing Markdown file. Reuse a suitable existing file; otherwise use `agent-notes.md` beside the report. Record significant attempts, errors, fixes, decisions, unresolved execution issues, evidence paths, and commands or settings needed to resume work. Keep a short current-state summary and dated execution entries. Keep this file outside the reader-facing deliverables.
+Give each result section a scientific purpose that makes sense when opened from the contents. Use short, specific, parallel noun phrases for headings. Introduce the object or reference condition, explain the necessary method where it is used, present the evidence and conclude with what it establishes. Describe shared setup once and use cross-references across tasks or stages. Plan figures alongside the sections that use them.
 
-Include scientifically meaningful negative results and rejected hypotheses in the report. State the method, assumptions, and conditions each finding concerns. If an error invalidates evidence, revise the report to state what the remaining valid evidence supports. Put the debugging and correction history in the agent notes.
+Keep a premise, comparison or result in the main text whenever removing it would change the answer or prevent the intended reader from judging the inference. This includes unfavorable evidence and scientifically meaningful negative findings. Place detailed protocols, supporting diagnostics and per-run values in Methods or supplementary information (SI), with a pointer from the passage they support.
 
-## Structure the Report
+## Explain the Concepts at the Point of Use
 
-Choose sections and their order to fit the study. Explain why the problem matters, what is modeled or measured, how the method follows from the formulation, what was done, what the evidence shows, and which questions remain.
+Assume secondary-school mathematics and science unless the user gives another baseline. Work back from the result to the first unfamiliar object or relationship on which it depends. Explain that prerequisite in familiar terms, introduce its established name and use it immediately in the argument. For a recurring set of unfamiliar quantities, a compact glossary can make sections easier to enter independently. Use established disciplinary terminology in Chinese and verify uncertain translations. Include the English term with a plain explanation when it helps the reader recognize the concept.
 
-Plan the figures alongside the section outline. Identify the comparisons, relationships, mechanisms, and unfamiliar concepts that become easier to understand when shown. Give each visual a clear question to answer and place it near the explanation or result that uses it. Keep a point in prose when a short sentence conveys it more directly. Choose visual coverage by reader need, not by a figure quota.
+Use `tutorial-skill`'s prerequisite analysis and first-principles method when available. Apply them in the finished prose. Reserve the conversational delivery-choice question, pauses and understanding checks for a separately requested chat explanation.
 
-Use concise, specific noun phrases for section headings at every level. Name the scientific topic, method, quantity, or comparison, and keep headings at the same level grammatically parallel. Put explanatory questions, full-sentence claims, and qualifications in the opening paragraph. Keep headings short enough to scan in the table of contents while retaining the terms that distinguish each section.
+Write in a natural academic register appropriate to an outside scientist. Give each paragraph one point and connect it to the next by the observation, comparison or inference that warrants the transition. Use one term per concept and words that reflect the strength of the evidence. Replace a mechanism label, generic praise, stock transition or comment about the writing process with the concrete statement the reader needs.
 
-Write connected paragraphs with one main point each. Explain why a concept, equation, figure, or experiment is needed before using it. State the reasoning that connects successive steps. Use one term for each concept and one meaning for each symbol within its scope.
+Before relying on a theorem or equation, explain what it says, the assumptions it uses and how the study applies it. Keep enough in the main text to use the result. For a complex supporting tool, link to a fuller explanation in SI at the same reader baseline. Include a proof when requested or when the derivation is itself a contribution.
 
-Explain the scientific mechanism and why each methodological choice fits the problem. Distinguish implementation facts, mathematical deductions, assumptions, approximations, experimental observations, empirical choices, and interpretations. State the conditions under which each conclusion holds.
+Define symbols, indices, ranges, units and object types at first use. Give each symbol one meaning within its scope. Use italic scalars, bold lowercase vectors, bold uppercase matrices and tensors, and upright group, operator, function and descriptive subscript names. State departures explicitly. Give shapes and axes for non-scalar quantities. Specify domains, measures, normalization, cutoffs, boundary conditions and the coefficients the method requires. Match formulae to implemented tensor layouts and state the transformation law for symmetry claims. Define recurring LaTeX symbols in the shared preamble. Write unit division with `/` and positive denominator exponents throughout the report and SI, including in displays, as in `1/cm`, `m/s²` and `J/(mol K)`.
 
-## Explain Concepts in Context
+## Present the Evidence
 
-Assume secondary-school mathematics and science unless the user gives a different baseline. Define unfamiliar concepts and abbreviations at first use. Connect each new concept to quantities, observations, or relationships already introduced. Pair a concise definition with a simple explanatory figure when geometry, dependencies, transformations, or a concrete example make its meaning easier to grasp. Aim for enough understanding to follow and assess the study.
+For numerical results, start from the quantity the claim refers to, the conditions and cases included, and how the value was obtained. Use [Quantitative results](references/quantitative-results.md) to check a comparison, uncertainty or calibration and to generate prose values, tables and figures from the same analysis.
 
-When `tutorial-skill` is available, read it and apply its prerequisite analysis and first-principles method directly to the complete requested report, using the known reader baseline and report objective. For report writing, omit its conversational delivery-choice question and section-by-section understanding confirmations. Follow the user's requested report scope and delivery format. If the user separately requests an explanation in chat, use `tutorial-skill`'s conversational pacing for that explanation.
+Choose a display by the work it saves the reader. A plot reveals a pattern or distribution, a table allows exact lookup, and a schematic makes a spatial relationship, mechanism or transformation visible. Distinguish a schematic or hypothetical example from measurements. Give a multi-panel figure one question and let each panel supply a different part of the answer. Compare like conditions on common axes. Show paired changes, the reference line or band, and the relevant range when they bear on the conclusion. Use an inset for detail or a compact overview for many cases. Keep table cells easy to read and split crowded tables at a meaningful boundary.
 
-Write natural, precise academic prose throughout the report and SI. Use specific claims, clear sentences, and transitions that follow the actual argument. In Chinese reports, use established disciplinary terminology and verify uncertain translations in authoritative sources. Retain the English term with a concise Chinese explanation when no established Chinese rendering exists. Remove generic praise, inflated language, empty emphasis, stock transitions, and repetitive summaries. Integrate explanations where the argument needs them. Reader exercises and comprehension checks belong only in explicitly requested conversation.
+Use one publication-ready Nature/PRL-style design throughout the report and SI. Draw at the intended insertion width. Keep all figure text in English, including axes, legends and annotations. Use Times New Roman and compatible mathematical fonts at approximately body-text size on the finished page. Preserve editable sources, vector text and lines. Use the PDF figure in the report wherever the reading format supports it. For a Markdown renderer that needs a preview, embed SVG or PNG and link to the canonical PDF.
 
-For each formula or theorem, explain what it says, when it applies, how it is used here, and what the result means. Aim for understanding and correct use. Include proofs or detailed derivations when the user requests them or when they support the study's own theoretical contribution.
+Use Seaborn's `muted` palette for categories, a sequential palette for magnitudes and a diverging palette around a meaningful midpoint. Use the existing plotting environment and install `seaborn` there when needed. Keep colors and axis labels consistent across figures, with distinguishable markers, line styles or direct labels for important comparisons.
 
-Explain simple tools in the main text. For a complex tool, give enough explanation in the main text to understand and use it in this study. Put the fuller explanation in a dedicated SI section and link to it at the point of use. Write the SI for the same reader baseline. Explain the tool's meaning, conditions, and application so the reader can understand it without searching for missing foundations. Use subsections when helpful.
+Label panels in reading order using bold, upright lowercase letters without parentheses at the upper-left. Write captions in the report's language. Explain the marks, conditions, main observation and, where applicable, unit of replication and meaning of an interval. Interpret the result in the nearby prose. Place each display close to its first substantive citation, preferably on that page or the next. Use stable references, first-citation numbering and a separate SI series.
 
-Define each symbol and its object type at first use. State what every index labels and its range. Distinguish physical and dimensionless quantities, sets, operators, and random variables. Default to italic scalars, bold lowercase vectors, and bold uppercase matrices and higher-order tensors; explain departures at first use. Use upright type for standard group, operator, and function names and descriptive subscripts. In LaTeX, define recurring mathematical commands in one shared preamble.
+## Interpret Findings and Open Questions
 
-Give units and the shapes and axis meanings of non-scalar quantities. Check dimensional consistency in equations, losses, and normalizations. Specify summation indices and ranges, integration variables and domains, and the measures or probability distributions used in integrals and expectations. State relevant normalization, cutoffs, smoothing, numerical regularization, and boundary or initial conditions. Retain every coefficient, exponent, and constraint needed to reproduce the method. For implemented methods, match mathematical objects to their tensor layouts and explain any mapping between them. State the group and transformation law when making symmetry claims, and distinguish invariance from equivariance.
+Use the discussion to explain what the findings imply, how they relate to prior work and what evidence, counterexample or change of assumptions could alter the conclusion. When a result changes direction across conditions, state the dependence. When it gives a bound, explain the assumptions and direction. Keep the decisive qualification beside the claim wherever it recurs. Discuss other limitations together in order of consequence.
 
-Use the user's questions to identify missing definitions or reasoning steps. During a requested revision, repair those gaps in the report and update affected passages. Keep each explanation proportional to its role in the study.
+Write verified findings as ordinary prose. Use a bold bracketed prefix for an unresolved scientific point in the main text, SI, captions or notes. Use `\ReportStatus{...}` in LaTeX and bold bracketed text in Markdown.
 
-## Make Research Status Visible
+| Flag              | What the reader needs                                                                              |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| **[Hypothesis]**  | A proposed explanation, its basis and an outcome that would help distinguish it from alternatives. |
+| **[Preliminary]** | The evidence already obtained and the specific check needed to establish reliability or scope.     |
+| **[TODO]**        | The outstanding scientific investigation and the question it should settle.                        |
 
-Present scientific findings and open research questions in the main text. Report verified findings within their established scope in ordinary prose. Use these inline flags for unresolved content:
+Use an inexpensive authorized check when it can settle a point. Integrate its result where it changes the argument. If the user requests a follow-up research plan, develop it in the main text. For each step, connect the uncertainty, the method or relevant control, the possible outcomes and the decision each would inform. Preserve the user's chosen priorities.
 
-| Flag              | Meaning and required context                                                                                                                          |
-| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **[Hypothesis]**  | A proposed explanation or claim awaiting a discriminating test. State its basis and what evidence would bear on it.                                   |
-| **[Preliminary]** | A finding supported by current evidence whose reliability or claimed scope still requires a specific check. State the evidence and the pending check. |
-| **[TODO]**        | Research work still to perform, such as a derivation, comparison, measurement, or analysis. State what it should establish.                           |
+## Revise, Verify and Deliver
 
-Use a bold, bracketed prefix at the start of the passage, table entry, or figure statement it qualifies. In LaTeX, use `\ReportStatus{Hypothesis}`, `\ReportStatus{Preliminary}`, or `\ReportStatus{TODO}` from the shared style file; in Markdown, use `**[Hypothesis]**`, `**[Preliminary]**`, or `**[TODO]**`. Keep the following prose in normal type and explain the labels once if needed. Distinguish completed work from planned work, and state uncertainty beside the claim it affects. Keep execution fixes and agent reminders in the agent notes.
+Read author-maintained passages, bibliography and research plans from disk before revising them. Preserve a recoverable copy for restructuring and check the revision against the author's version. Trace a correction to its source. Regenerate affected numbers and displays, replace superseded claims and flags, and reconcile headings, notation, captions, cross-references and conclusions throughout the authorized deliverables. Organize the scientific account by reasoning, conditions or physical time. Record the history of writing and execution in the agent record. When a companion manuscript is requested, make it standalone and reuse the same verified evidence.
 
-## Present Evidence and Concepts Visually
+Inspect the report in its intended reading format. Include a `.gitignore` for generated or temporary files in every report directory, including outside Git. For LaTeX, keep chapters under `chap/` and build products under `build/`. Format authored prose one sentence per source line with `latexindent`, preserving paragraph breaks. Compile the selected template, inspect the log and scan the pages for broken citations or references, missing glyphs, misplaced floats and overflow. Inspect figures on the rendered page for label size, overlap, clipping and alignment. Correct the responsible source and verify the result.
 
-For each result, state what it supports and what remains open. Give the setup, comparison, metric, units, uncertainty, and assumptions needed to assess it. Use plots to expose trends, distributions, differences, convergence, and uncertainty that prose or a list of numbers obscures. Use tables for exact values or compact repeated comparisons. Generate quantitative visuals from traceable data or stated calculations, retain relevant variability, and make axis scales and comparison conditions explicit.
+For a completed draft or substantial revision, use a fresh subagent by default to check whether the intended reader can follow the argument and whether the evidence and rendered displays support it. Verify the findings, fix supported issues throughout the affected material and have the checker revisit substantive corrections. Small edits need a check of their direct consequences. If independent checking or rendering is unavailable, perform the remaining checks and identify the limit at handoff.
 
-Use explanatory figures to show the objects and relationships needed to understand the science: a configuration, a mechanism, a method's information flow, or the action of a mathematical operation. Choose the simplest accurate representation and label the quantities and relationships in the report's terminology. Distinguish schematic illustrations and hypothetical examples from measured or computed results. Show assumptions or omitted dimensions when they affect interpretation; an illustrative arrow alone does not establish causation.
+Deliver the requested source, referenced assets and any SI. For LaTeX, place the verified `main.pdf` beside `main.tex`. Summarize what was established and which scientific questions remain in the user's language.
 
-Use figures to show comparisons and relationships, and use the nearby prose to explain their meaning, evidence, and limits. Remove passages that merely repeat every label or data point. Write self-contained captions that identify the panels, symbols, conditions, and main observation; make each table understandable from its title, body, and notes. Keep labels short, layouts uncluttered, and explanatory detail in the caption or surrounding text.
+## Requested Manuscript Review and Reviewer Responses
 
-Draw publication-ready figures in the clean, precise style of Nature and PRL articles. Apply one visual style to data plots and concept diagrams throughout the report and SI, including figures made with different tools. Reuse shared style settings for fonts, type sizes, line weights, spacing, panel labels, and color assignments. Give the same quantity or category the same visual meaning across figures. Use clear layouts, crisp lines, restrained color, and adequate white space; use shapes, line styles, or markers as well as color where distinctions matter.
-
-Default to Seaborn's `muted` palette for discrete data series and conceptual categories. Use a sequential palette for continuous magnitudes and a diverging palette for values around a meaningful midpoint. Use the existing plotting environment and install `seaborn` there when needed. Preserve the specified fonts and layout when applying its palettes or themes.
-
-Use Times New Roman for figure text and compatible fonts for mathematical symbols. Keep all text inside figures in English, including axes, legends, and annotations; use Chinese captions in Chinese reports. Size labels, legends, and annotations to look approximately as large as the body text after insertion at the intended width. Check exported figures at that size and verify their actual fonts. Keep editable sources. Export report figures as PDF and prefer those files in the report; keep PNGs or other formats as useful previews or auxiliary outputs. Preserve vector text and lines where supported and retain adequate resolution for embedded raster content.
-
-Label panels with bold, upright lowercase letters `a`, `b`, `c`, and so on, without parentheses. Place each label at the upper-left of its panel with consistent size and spacing, clear of plotted content and axis labels. Order panels from left to right and top to bottom, and describe them in the same order in the caption.
-
-Add verified references to the bibliography and cite them beside the claims they support. Check the bibliographic metadata and read the source to confirm its support. Reuse suitable existing entries. Use `article-reading` when the writing task requires help understanding a paper. Keep unverified reference candidates in the agent notes.
-
-## Maintain a Coherent Current Version
-
-Make each version of the report and SI a standalone account of the current study. Place new results where they belong in the argument. Replace outdated statements. Search the main text, SI, captions, tables, and equations for affected uses; update terminology, symbols, definitions, assumptions, methods, numbers, summaries, and conclusions together. Adjust headings, transitions, and cross-references to keep the report consistent from beginning to end.
-
-When a question or task is resolved, replace its flagged passage with the supported result or method. Remove outdated flags, caveats, and pending-work statements everywhere they appear. Keep only genuinely unresolved research questions open.
-
-Order the report by scientific reasoning and experimental conditions. Keep the history of discovery, writing, debugging, and revision in the agent notes. Describe physical time evolution, experimental sequences, and algorithmic iterations when they are part of the science being studied.
-
-Preserve source artifacts and valid user-authored content. Keep edits within the agreed scope. Record the evidence behind changed conclusions in the agent notes.
-
-## Format and Verify
-
-Select the LaTeX template by report language: `assets/latex/` for English and `assets/latex-zh/` for Chinese. English defaults to `main.tex` with `wlscirep`; `main_arxiv.tex` is available for an explicitly requested arXiv layout. Chinese uses `main.tex` with `ctexart` and XeLaTeX. Read `references/latex-style.md` before preparing LaTeX and copy the selected template's supporting files. Follow the user's explicit format requirements and preserve compatible project organization. Apply the selected contents, heading, caption, and table styles consistently throughout the report and SI. Keep contents entries aligned by level, continuation lines aligned with their titles, and page numbers aligned at the right margin.
-
-Use `/` for division in units throughout the report and SI, including equations, figure labels and captions, and table headings, cells, and notes. Keep denominator exponents positive and group multiple denominator factors in parentheses, as in `1/cm`, `m/s²`, and `J/(mol K)`.
-
-For a new report, keep the selected entry point named `main.tex` at the project root. Keep metadata and chapter inputs there; put chapter content in separate `.tex` files under `chap/`. Split large chapters into subfiles or subdirectories as needed. Create `build/` for compilation and formatter output, and copy the finished PDF to `main.pdf` beside `main.tex`. Include `.gitignore` in every report directory, including directories that are not Git repositories, to exclude temporary files while keeping report sources and the final PDF available for version control.
-
-Format LaTeX with `latexindent`, enabling `oneSentencePerLine` and line-break modification. Keep each complete prose sentence on one source line, preserve paragraph breaks, and indent structured environments consistently. Disable fixed-width wrapping. Check that formatting preserves the content and LaTeX semantics.
-
-Compile LaTeX with the available project toolchain and inspect the PDF. Check scientific consistency, references and citations, equations and symbols, figures and tables, and readability from the stated baseline. Review text-heavy passages for a comparison or relationship that a figure would make clearer, then revise the figure and prose together. Inspect every figure at its final insertion size for readable labels, correct fonts, consistent styling, overlap, clipping, and an accurate correspondence with its caption and evidence. Fix build and presentation errors within scope. If compilation is unavailable, deliver the source and state that the rendered output is unverified.
-
-## Review Independently and Deliver
-
-By default, ask a fresh, independent subagent to review the report and SI before delivery. Give it the research goal, reader baseline, source files, rendered output, and supporting evidence. Let it assess the work directly from those materials.
-
-Ask the reviewer to check:
-
-- Section hierarchy and order, continuity of the argument, and consistency between the main text and SI.
-- Technical correctness, assumptions, methods, results, citations, and whether the evidence supports each conclusion.
-- The current scientific contribution, supporting evidence, originality relative to verified prior work, and remaining validation. Identify the further research needed for a future publication while preserving the working report's explanatory depth.
-- Natural academic language, precise terminology, clear explanations, and unnecessary or formulaic wording.
-- Visual coverage of important data and difficult concepts, scientific accuracy of diagrams, and consistent, readable figure styling at the final page size.
-
-Request specific, prioritized findings with locations and reasons. Check each finding against the evidence and make supported corrections throughout the affected parts. Rebuild and inspect changed output, then have the reviewer recheck substantive fixes. Continue until material issues that can be resolved within the writing task are addressed. Carry remaining research needs into the delivered report as limitations or TODOs. If subagents are unavailable, perform a self-review and state that independent review remains unperformed.
-
-Deliver the report, any SI, and rendered PDFs when available. Briefly state what changed, what was checked, and what remains unresolved. Share or submit the report only when the user requests it.
+Use [Peer review and revision correspondence](references/peer-review.md) when the user explicitly requests a manuscript assessment, re-review or author response. For a review, return evidence-grounded findings on the supplied version. For a reply, address the concern using the actual status of the work. Keep manuscript editing, submission and correspondence within the requested scope.
