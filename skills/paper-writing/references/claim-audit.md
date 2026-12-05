@@ -12,7 +12,7 @@ location | claim as written | number or relation | checkable at | verdict
 
 `verdict` takes one of five values:
 
-- `holds` — the value is in the cited table at the stated precision.
+- `holds` — the source supports the statement at the stated precision and scope.
 - `recompute` — the value is derived; recompute it from the source entries.
 - `restate` — the claim is wider or narrower than the evidence.
 - `move` — the ratio is not the claim; the sentence is about something else, so the derived number goes to a caption or leaves the prose.
@@ -46,7 +46,7 @@ A value computed from rounded entries is not accurate to the digits it is printe
 
 - **`about` or `approximately`** when the value comes from rounded entries. `about 50 to 1,400 times` is honest; `50.3 to 1,412 times` from entries rounded to three significant figures is not.
 - **Keep no more significant figures than the inputs support.** A ratio of entries carrying three significant figures keeps three (`61.4%` from `85.5` and `33.0`); entries carrying two keep two.
-- **A derived ratio names its two terms and its condition**, then stops. If the sentence has to carry a third term, a per-case exception or a coverage caveat, the ratio moves to a caption or a table and the sentence states the comparison.
+- **A derived ratio names its two terms and the conditions of comparison.** Keep a consequential exception or coverage difference beside the ratio. Place a long breakdown in the supporting table.
 - **A range needs both ends anchored.** `1.8 and 2.5 times` names the two cases: `for the two settings, respectively`. A range across several references names the set and, if any reference is an outlier, says so.
 
 ## Test 3. Named as defined
@@ -96,11 +96,11 @@ A comparison across different coverage, precision or conditions needs the differ
 prose:  "more accurate than X for five of six measures"
 note:   the sixth has different coverage (14 cases against 8)
 fix:    "more accurate than X on four of the five comparable measures."
-        # the coverage difference moves to the caption; the like-for-like
-        # value to the supplement
+        # Identify the exception in the main text if it changes the aggregate claim.
+        # Give the detailed coverage and matched values with the table.
 ```
 
-A win/loss sentence names what is compared and stops. Multipliers, ties and coverage caveats move to a caption or note once the sentence passes about 25 words.
+Report the primary comparison used to answer the question, including relevant uncertainty and differences in coverage. Group secondary estimates in a table or supplement when they give the same interpretation. If an alternative analysis reverses or materially weakens the conclusion, state that finding next to the primary result and cite the complete analysis.
 
 ## Novelty claims
 

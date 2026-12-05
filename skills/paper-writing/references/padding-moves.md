@@ -1,6 +1,6 @@
 # Padding Moves
 
-The paragraph patterns that make a draft long. Each entry gives the tic, why it appears, and the replacement. Read this before drafting; every entry is cheaper not to write than to remove.
+Use these examples when a passage sounds fluent but the reader cannot tell what happened or why it belongs in the paper. Read the sentence in context. Its scientific purpose determines whether to keep it, revise it or remove it.
 
 ## Openers
 
@@ -8,21 +8,19 @@ The paragraph patterns that make a draft long. Each entry gives the tic, why it 
 
 > In recent years, X has attracted increasing attention.
 
-A paper rarely needs to establish that its topic matters in the abstract sense. The first sentence earns its place by stating a requirement.
-
-Write instead: the requirement, stated as a property of a problem. `Predictions that hold far from the calibration range need a bound, not a point estimate.`
+Open with the problem the paper actually addresses. If earlier measurements agree near the calibration point but disagree beyond it, identify the range in which they diverge and cite those measurements.
 
 ### Field survey opener
 
 > The study of X has a long history, beginning with ... and continuing through ...
 
-A survey belongs in a review. In a paper, use one landmark result that establishes the requirement, and cite the rest.
+Credit the prior result the reader needs in order to understand the open question. A historical sequence earns space where the order of developments helps explain that question.
 
 ### Definition opener
 
 > Before proceeding, we define X as ...
 
-Define at first use in the sentence that uses it. A separate definition sentence counts as setup the reader pays for twice.
+Define the term before relying on it. A brief definition can share the sentence that uses it. Give a definition its own sentence or equation when a reader will need to apply it through the rest of the argument.
 
 ## Setup before the point
 
@@ -82,18 +80,16 @@ Stating the same two properties once as a list, once as a consequence, and once 
 
 Cite the figure in the sentence making the claim, then continue the argument.
 
-## What to add, not what to cut
+## Supply a missing premise
 
-Compression is not the only move. The edits that improved drafts most often **added** one sentence — a prerequisite, a reason, or a link — that the reader would otherwise have had to reconstruct.
-
-Add a sentence when the removal or absence leaves the reader unable to see:
+Re-read the passage as a colleague who knows the field but has not seen the analysis. Supply the missing detail at the point where the reader would have to guess.
 
 - **Why this design and not another.** A method paragraph that states what was done, without the constraint that made it necessary, reads as arbitrary. One clause on the dominant cost, or on which part is expensive and by how much, earns the rest.
 - **The step between two results.** Two findings stated in sequence imply a relation the reader may not see. Name it: contrast, agreement, or the condition under which one explains the other.
 - **The condition that scopes a number.** A ratio without its reference set, a prediction without the regime it was made in, a comparison without the accuracy at which it holds.
 - **What a reader needs to interpret a quantity.** The definition, the normalization, or the direction of preference, stated once, before it is used.
 
-The test for both directions is the same: after the edit, can a reader who was not in the analysis follow the argument without supplying a premise the text drops? If they must supply one, write it. If they must not, cut.
+After the edit, read the paragraph into the next one. Keep the premise that makes the next step intelligible. Remove a sentence that only repeats work already done.
 
 ### The under-explained comparison
 
@@ -110,25 +106,29 @@ The range must be the one these numbers support. A figure may also show that the
 
 A related move in the same direction: replace a vague comparison with its two components. `The error is higher` becomes `the first error measure is 5.2% higher and the second is nearly unchanged` — two numbers where the reader needs them, and the asymmetry is the actual finding.
 
-## Word level
+## Word choice
+
+Test vague praise against the source. In `robust regression`, the adjective names an established class of estimators. In `a robust finding`, it makes a claim about what could change without overturning the result. Name the check and its outcome if the study supplies them. With only the primary analysis available, report that finding at its tested scope.
 
 | Tic                                     | Replacement                                                                    |
 | --------------------------------------- | ------------------------------------------------------------------------------ |
 | `performs an evaluation of`             | `evaluates`                                                                    |
 | `is capable of producing`               | `produces`                                                                     |
+| `paves the way for`                     | the supported use or concrete open question, if it matters here                |
+| `delves into the complexities of`       | the quantities measured, compared or derived                                   |
 | `in order to`                           | `to`                                                                           |
 | `due to the fact that`                  | `because`                                                                      |
-| `a large number of`                     | a number, or the number                                                        |
-| `plays a crucial role in`               | what it does                                                                   |
-| `not only A but also B`                 | `A and B`                                                                      |
-| `may potentially suggest`               | `suggests`                                                                     |
-| `significantly`, `crucially`, `notably` | the number that makes it so; in the statistical sense, the test and its result |
+| `a large number of`                     | the documented count or range, when it matters                                 |
+| `plays a crucial role in`               | the observed relation or the supported mechanism                               |
+| `not only A but also B`                 | state the supported properties and the relation between them                   |
+| `may potentially suggest`               | the qualification that expresses the actual uncertainty                        |
+| `significantly`, `crucially`, `notably` | the measured difference, an applicable test result or the concrete consequence |
 | `very`, `quite`, `rather`               | delete                                                                         |
 | `respectively` (when order is obvious)  | delete, or split the sentence                                                  |
 
 ### Triadic lists
 
-Three items appear because three sounds complete. Check each: if one is weaker, cut it. Two true items are stronger than three, one of which is filler. Same for three adjectives and three examples.
+Check each item against the evidence. Keep parallel wording when several properties were genuinely assessed. Remove an item included only to complete the list.
 
 ### Empty parallelism
 
@@ -138,9 +138,9 @@ Three claims in one sentence, none supported. Either support one, or state the o
 
 ### Hedge stacking
 
-> It seems that the model may possibly tend to overestimate.
+> The estimate might perhaps be too high in the smallest samples.
 
-One hedge is a claim about uncertainty; three is a claim that the author has not looked. `The model overestimates by about 6 percent on this subset` is both more modest and more informative.
+`The estimate may be too high in the smallest samples` keeps both uncertainty about the direction and the condition under which it applies. Supply a magnitude only if it can be verified. A single qualifier can replace several words that express the same uncertainty.
 
 ## Sentence shape
 
@@ -164,18 +164,14 @@ Three nominalizations. Each turns a verb into a noun and adds a phrase to carry 
 
 ## Paragraph-level
 
-### Component inventory
+### A list of components
 
-One sentence per component, each with its own small consequence, and no sentence that says what the components together achieve. See the constraint form in the main file: the paragraph needs a count, a condition per component with what it buys, and one combined consequence.
+Group components by the constraint, operation or result they jointly explain. Keep an individual component where its role changes the reader's understanding. See [Paragraph shape](paragraph-shape.md) for a worked example.
 
-### The over-long paragraph
+### A paragraph that seems long
 
-More than six sentences usually means two points. Split at the point where the reader would want a heading.
+Read it once without the suspected repetition. If the reader can still identify the finding and judge its support, condense the repeated material. If removing it hides a definition, comparison, contrary result or necessary reasoning step, keep that content where it is used. Split a paragraph where the scientific question changes.
 
-### The paragraph with no topic sentence
+### Text left over from editing
 
-If the first sentence could be deleted without changing the paragraph, it was not the topic sentence. The paragraph either has none, or a later sentence is the real opening and the paragraph should start there.
-
-## A test
-
-Cover the middle. If it still reads as one argument, the middle was evidence. Then read the first sentence against the last two: if it can be deleted with no loss, it was still a topic sentence the paragraph does not need — which means the paragraph has a second, later claim that should have opened it. A paragraph whose opener is dispensable and whose body still holds is a paragraph with two points in the wrong order, not a paragraph without a topic sentence.
+Keep conversation openers, alternative wordings and comments about editing in the reply to the author. A manuscript sentence addresses its scientific reader directly. Preserve venue-required disclosures in their designated location.

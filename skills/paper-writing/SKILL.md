@@ -1,42 +1,26 @@
 ---
 name: paper-writing
 description: >-
-  Write and revise a scientific paper: draft from a claim instead of a component
-  list, tighten or shorten a draft that has become long or padded, state each
-  number and claim at the strength the evidence supports, and build the figures
-  that carry the same argument. Covers title, abstract, introduction, results,
-  related work, discussion, limitations, captions and length triage, plus what a
-  panel must claim, series encoding, color-vision checks and print-size layout. Use when
-  writing a section, asked to tighten or shorten text, told a claim is
-  unsupported, or asked to fix, restyle or rebuild a figure. Field- and
-  venue-agnostic, unlike a venue-specific template.
+  Write and revise scientific manuscripts and the figures that support their claims. Use to draft a section, tighten the main text, place evidence in figures or supplementary material, polish formulaic or AI-sounding academic prose in the author's voice, check a quantitative claim, or rebuild a publication figure.
 ---
 
 # Paper Writing
 
 A paper is an argument with evidence attached. The writing succeeds when a reader can state, after one pass, what was asked, what was found, and how far the finding reaches.
 
-Two failures account for most of the rest. A paragraph with no single point, and a claim wider than its evidence. Most of this file is about the first, because it is the one that appears at generation and is expensive to undo.
+Identify what the study adds and credit the work it builds on. Explain an established method when its assumptions affect the comparison or the reader needs it to understand the result. Give the most space to the findings on which the paper's answer depends.
 
-One decision sits above both, and it fixes how much space each part deserves: write down what this paper adds, separately from what it uses. Features that already exist do not earn space, however much work they took.
+## Choose the scope of the edit
 
-The first item of a contribution list is where this fails most often. An item that restates a design inherited from earlier work looks like a contribution and is not; rewrite it until every item is something that did not exist before this work. The same test decides what earns space at every scale: the title, what the introduction promises, which experiments are described in full, and which get one clause. A paragraph that is well written and answers a different question than the paper's is cut, not shortened.
-
-## How to use this file
-
-Match the size of the pass to the request. The full procedure is for a manuscript that is about to be submitted, not for one paragraph.
-
-| Request                             | Do                                                                                                                  |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Write a section from scratch        | Section 3 for that section's job, then Part A; run section 2 before finishing, and section 6 on any number written. |
-| Tighten one paragraph               | Section 5, then section 7 sentences of that paragraph. No ledger.                                                   |
-| Tighten a section or a few pages    | Section 5 and 7, then section 6 claims that carry numbers.                                                          |
-| Fix one claim a reviewer challenged | Section 6, on that claim only.                                                                                      |
-| Fix, restyle or rebuild a figure    | Section 10, plus section 9 for the caption.                                                                         |
-| Manuscript before submission        | Everything, in the order written below.                                                                             |
-| Reviewer says the text is too long  | Section 9 length triage first; it usually resolves half the request.                                                |
-
-The evidence rules in section 6 apply to writing as well as revision. A number typed for the first time is a number that has not been checked.
+| Request                                 | Where to start                                                                          |
+| --------------------------------------- | --------------------------------------------------------------------------------------- |
+| Draft a section                         | Use sections 1–4 to identify its purpose, then section 6 to check the claims it makes.  |
+| Tighten a paragraph or polish its voice | Use sections 2, 5 and 7. Work from the evidence and the author's wording.               |
+| Shorten Results or the main text        | Use section 9 to decide where the evidence belongs before editing individual sentences. |
+| Integrate a new result or qualification | Use sections 6 and 11 to update the claim and the passages that depend on it.           |
+| Correct a challenged claim              | Apply section 6 to the claim and its source.                                            |
+| Fix or rebuild a figure                 | Use section 10 for the figure and section 9 for its caption and placement.              |
+| Prepare a manuscript for submission     | Check the argument, evidence, language, displays and build across the manuscript.       |
 
 Where this file and the repository's own rule file disagree on format, build or naming, the repository wins. A paper need not have a repository, a LaTeX build or a template; when it has none, the rules below still apply and the build step in the checklist is dropped.
 
@@ -50,7 +34,7 @@ Write these four lines before drafting. Not a section outline: four sentences.
 
 ```
 Question   What is not known, and who needs it.
-Answer     What this work establishes, in one sentence without hedging.
+Answer     What the evidence establishes, including the qualification it needs.
 Warrant    What makes the answer follow: a derivation, a measurement, a comparison.
 Scope      Where the answer stops holding.
 ```
@@ -59,30 +43,15 @@ A paper with several contributions states one primary answer and lists the other
 
 If the warrant cannot be named, the claim is a hope. If the scope cannot be stated, the claim is probably too wide.
 
-Every paragraph serves one of these four. A sentence that serves none is deleted, however good it sounds.
+Each paragraph helps the reader follow the question, answer, evidence or scope. Keep the definitions and intermediate steps the reader needs to reach the next claim.
 
-### 2. The padding a draft acquires, and how it is produced
+### 2. Make each paragraph specific to the study
 
-Long text is a planning artifact, not a style choice. These are the moves that produce it. Read the list before drafting, because every one of them is easier not to write than to remove.
+Identify the paragraph's scientific purpose before polishing its wording. A passage that could appear unchanged in an unrelated paper usually needs a more precise subject. Name the operation performed, the observation made, the assumption used or the question that the previous result raises. A definition or transition earns its place when the reader needs it to follow what comes next.
 
-| Tic                                        | Example                                                  | Write instead                                                                                            |
-| ------------------------------------------ | -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| Announcement opener                        | `In recent years, X has attracted increasing attention.` | The requirement itself, or nothing.                                                                      |
-| Restating the requirement before answering | `To address this question, we first consider ...`        | Answer it.                                                                                               |
-| Meta-comment                               | `This section describes how the model is built.`         | The first claim of the section.                                                                          |
-| Nominalized verb                           | `performs an evaluation of`                              | `evaluates`                                                                                              |
-| Generic importance                         | `X plays a crucial role in Y`                            | What X does to Y, concretely.                                                                            |
-| Triadic list                               | three items where two are true                           | The two that are true.                                                                                   |
-| Paired emphasis                            | `not only accurate but also fast`                        | `accurate and fast`                                                                                      |
-| Throat-clearing                            | `It is worth noting that ...`                            | The note, if it is worth noting.                                                                         |
-| Stacked hedge                              | `may potentially suggest`                                | `suggests`                                                                                               |
-| Chained connective                         | `Furthermore, ... Moreover, ... Additionally, ...`       | Reorder so the sequence is visible; connect by content.                                                  |
-| Closing recap                              | `Taken together, these results show A and B`             | The relation they establish. Keep the sentence when it joins results; delete it when it only lists them. |
-| Empty intensifier                          | `significantly`, `crucially`, `notably`                  | The number that makes it significant, or the test when `significant` is meant statistically.             |
+Replace praise with the property the study actually established. For instance, a comparison of completion times can support a claim about speed. A claim about resource use needs a resource measurement. Use the available evidence at its stated precision. When the evidence is missing, narrow the sentence or identify what the author needs to verify.
 
-Two habits prevent the rest: write each paragraph's point as one line before writing the paragraph, and keep one assertion per sentence, so an assertion you have not decided shows up as a sentence you cannot finish rather than hiding inside a longer one.
-
-For the full inventory, with the test that distinguishes a recap from a thesis and the cases where the fix is to add a sentence rather than cut one, see [padding-moves.md](references/padding-moves.md).
+Read adjacent sentences together. Keep a transition that explains a contrast or an inference, and a closing sentence that draws a conclusion from several observations. Cut an announcement or recap when the surrounding text already does its work. See [Padding moves](references/padding-moves.md) for examples of both removing filler and supplying a missing premise.
 
 ### 3. Shape each section to its job
 
@@ -104,41 +73,23 @@ The sequence within each section, its common defects and the exceptions a venue 
 
 ### 4. Write a paragraph from its claim
 
-Do not assemble a paragraph from sentences you already have. Write the claim, then the evidence, then the consequence, and stop.
+Start from the finding and the source that supports it. Supply the context the reader needs to interpret the evidence, then state the consequence if it adds an inference.
 
-A worked sequence, in a neutral setting:
+Suppose two screening rules were applied to the same 80 records. Rule A flagged 12 records and rule B flagged 20. The true status of the records was unknown.
 
-**Claim line (written first, not in the paper):** `The two estimation routes disagree about whether the effect is established at all.`
+> Rule B flagged 20 of the 80 records, compared with 12 for rule A. Reference labels were unavailable, so the relative accuracy of the rules remains unknown.
 
-**Paragraph, written from it:**
-
-> The two estimation routes point in the same direction but disagree about whether the effect is established. The first, applied to the full sample, gives a reduction of about 12 percent with an interval that excludes zero. The second, restricted to the subsample with complete records, gives about 4 percent and an interval that includes zero. The difference tracks the dropout: records missing from the subsample are concentrated among the larger effects, so the restricted estimate is pulled toward zero rather than being more precise.
-
-**What was deliberately not written:** `In order to investigate this question, we first describe the two estimation routes. The first route is based on ...` (throat-clearing and restatement), a sentence announcing that the two routes were compared (the first sentence already does that), `Taken together, these results have important implications` (a recap that names no relation), and an adjective in front of each number (the numbers carry the argument).
-
-The paragraph has one point, four sentences, one claim each, and no sentence that could be deleted without losing something the next sentence needs.
+The counts answer how often each rule flagged a record. The qualification belongs in the same paragraph because flagging more records could otherwise be read as finding more true cases.
 
 ## Part B. Revise
 
-### 5. Cut a paragraph to its constraint
+### 5. Tighten a paragraph around its point
 
-The highest-yield single revision: replace a list of components with the constraints that produce them, and give each constraint its consequence.
+Decide what the reader would lose if the paragraph disappeared. Keep the sentence that establishes the result, comparison or necessary premise. Combine sentences that do the same work. In a design paragraph, a list of components often becomes clearer when organized by the constraints that shaped the design and the consequence of each constraint.
 
-**Before.** A sentence per component with its own consequence, a sentence restating the list, a closing sentence naming the combined property: three statements, one claim.
+Test each purported constraint by describing it without the component name. If only the name remains, identify the dependency or restriction that makes the design useful. Link each genuine condition to its consequence, and state their combined effect only if the paper needs it.
 
-**After.** Three sentences: the count, each condition with what it buys, the resulting property under one name.
-
-```
-<N> constraints shape the design.
-<Condition 1>, so <consequence 1>; and <condition 2>, so <consequence 2>.
-Together they give the property the name announces: <name>.
-```
-
-Both halves of each clause are required. A version that gives the two conditions without their consequences is a shorter list, not an argument, and it is the most common way this move is applied wrongly. A condition that names a component of the design is also a description: delete every such noun, and if nothing remains, push up one level and ask what property of the problem forces the component to exist.
-
-The reduction is done only if it still says why the design has this form and leaves a reader who skipped the deleted sentences able to follow the next paragraph. Two rules then decide where the removed material goes. The shortest explanation the reader needs in order to follow the argument from one result to the next stays in the body. Reproduction detail — parameters, per-case values, alternative settings — moves to Methods or a supplement; only material the reader can reconstruct from what remains is dropped outright.
-
-Worked example, the constraint table and the three content tests: [paragraph-shape.md](references/paragraph-shape.md).
+Read the shortened paragraph into the next one. Keep the premise needed to make that transition. Section 9 gives the destinations for detailed evidence and procedures. See [Paragraph shape](references/paragraph-shape.md) for a worked example.
 
 ### 6. State claims at the strength the evidence supports
 
@@ -157,22 +108,21 @@ Then scope the claim:
 
 - **Superlatives need a class and a check.** `fastest`, `largest`, `first` become a named class plus a measured range, or the statement is cut. `To our knowledge ... the previous record` is the honest form when the check is a literature search.
 - **Put the conditions in the claim.** A result obtained on one instrument, one population or one precision names that condition where it could otherwise be read as general.
-- **Do not undersell either.** `more accurate than` where `at least as accurate as` understates, and `consistent with` where the evidence does establish the mechanism, are errors of the same kind.
-- **Disclose unequal comparisons** in one clause, or move them out of the win/loss sentence.
+- **Match the verb to the evidence.** Name the measures on which one method performs better and any measure that changes the comparison. Use causal language for an established causal link. When the observation also fits another explanation, state which interpretation it supports and what remains uncertain.
+- **Disclose unequal comparisons.** Keep differences in coverage, conditions or precision beside any claim they qualify. Report the remaining protocol details with the comparison data.
 
 Ledger template, the recomputation examples, the five verdicts and the novelty-claim procedure: [claim-audit.md](references/claim-audit.md).
 
-### 7. Write sentences that carry one assertion each
+### 7. Polish the prose in the author's voice
 
-- **One assertion per sentence.** Two independent clauses joined by a semicolon are usually two claims, and the second is under-served.
-- **Split the chain.** Semicolons, mid-sentence colons and dashes joining independent clauses become separate sentences, except in a list, a formula introduction, or a parenthetical citation.
-- **Subject before its qualification, and the qualification beside what it limits.** A long clause in front makes the reader hold it before knowing what it qualifies; a condition left in the sentence's tail attaches to everything before it. Move it to the item it restricts, and repeat the connective when a parallel list shares it.
-- **Delete the pseudo-inference.** A sentence beginning `Thus`, `Therefore` or `Taken together` that restates the previous sentence adds nothing. If the paragraph then feels unfinished, the missing content was the point.
-- **No personified method.** `The metric rewards X` becomes `X scored higher`. In fields whose style requires impersonal Methods, use the passive rather than `we`; journal style overrides this preference.
+For a wording edit, take nearby accepted prose or a supplied writing sample as the guide to terminology, pronouns, spelling and register. Follow the manuscript's conventions where no sample is available. Preserve distinct phrasing that is clear and precise.
 
-Tense and voice: past for what was done, present for what holds, present for what the figures show.
+- **Give the action a subject.** Name who made a choice, what a procedure computes or what a measurement shows. Prefer a direct verb to a phrase announcing that an analysis was performed.
+- **Keep the condition next to its claim.** Place a modifier beside the quantity, case or action it limits. Repeat a connective when parallel clauses would otherwise give the modifier two possible readings.
+- **Let the reasoning set the rhythm.** Give a decisive observation its own sentence when surrounding clauses obscure it. Keep a premise and its immediate consequence together when splitting them would make the connection harder to follow. Parallel phrasing helps the reader compare matched cases.
+- **Preserve scientific meaning.** Compare the revision with the source for direction, magnitudes, units, comparison set, citations and uncertainty. Keep a qualification that distinguishes a proposed explanation from a measured effect. Correct a substantive error explicitly within the requested scope.
 
-Before/after pairs for each rule: [sentence-craft.md](references/sentence-craft.md).
+Use tense to distinguish completed work from what a figure shows or a derivation establishes. See [Sentence craft](references/sentence-craft.md) for examples of pacing, qualifiers and evidence-calibrated verbs.
 
 ### 8. Keep one name per thing
 
@@ -181,7 +131,7 @@ Before/after pairs for each rule: [sentence-craft.md](references/sentence-craft.
 - **One meaning per symbol in a scope.** Rename on collision; split a symbol that has taken two roles; update every equation, caption and note that used it.
 - **Grep before calling a rename done.** A rename that stops at the main text leaves the supplement contradicting it.
 
-### 9. Displays and length
+### 9. Place evidence in the main text, captions and supplement
 
 **Captions.** A table caption is a title; general definitions go in an unmarked note below the table; superscript notes attach to a specific cell or column. Explain every typographic device: bold, underline, arrow, dagger — a downward arrow on a column header says which direction is better, and one arrow per column saves a sentence in the caption.
 
@@ -191,31 +141,19 @@ A figure caption has three layers, in this order:
 1. **One bolded letter per panel** (`a`, `b`), each followed by what that panel measures, not by a description of the picture.
 1. **The conditions needed to read it**: what the errors are against, what the band or bar is, what the guide line means, how many runs each point averages.
 
-Anything longer belongs in the text or a supplement. A caption that carries a table of reference values is doing the supplement's job: keep the pointer and move the numbers. A caption that repeats a number the text already gives at the claim spends its length twice.
+Place the main figure or table close to the first passage that relies on it. State the finding in that passage and cite the display. Give the definitions, units, reference conditions and statistical conventions needed to read the caption on its own. Give the full numerical report one identifiable home and repeat a value where the reader needs it to interpret a standalone caption, abstract or comparison.
 
-**The headline display.** One figure or table carries the main result. Put it where the paragraph making the claim can cite it without a page turn; cite it in that sentence and stop, rather than walking through its panels in prose.
+**Select the evidence the reader needs to judge the claim.** For a measurement, give the comparison, the magnitude and the uncertainty that affects interpretation. Report the prespecified analysis when there is one. For exploratory work, identify the analysis that answers the question and explain the choice if alternatives disagree. For a derivation, keep the assumptions and the step on which the conclusion turns.
 
-**Main text versus supplement.** Where a result belongs depends on where the reader needs it, in either direction.
+| What a result contributes                                                                                                        | Where the reader needs it                                                                                                                                             |
+| -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Establishes the finding, rules out a central alternative, or changes the direction, size, credibility or scope of the conclusion | State it in the main text beside the claim. Give the relevant figure, table or derivation there.                                                                      |
+| Checks another threshold, subgroup, estimator or setting and leaves the interpretation intact                                    | Summarize the check if the reader needs reassurance. Put the full comparison in a supplementary table, appendix or other accessible record and point to its location. |
+| Documents how the data were obtained, processed or reproduced                                                                    | Give the procedure in Methods and detailed inputs, outputs or diagnostics in the appropriate supporting material.                                                     |
 
-- **Evidence that supports a claim the argument makes belongs in the main text.** A control or ablation that tests the design reason is not background: if the paper argues that a component is necessary, the experiment removing it belongs beside the argument, not in the supplement. Promoting it to a main figure is the right move.
-- **Detail for checking and reproducing belongs where it is easiest to find.** Per-case values, alternative settings and protocol parameters move to the supplement, with a pointer.
-- **Move a table out first** when a figure makes the same point: a figure is read, a table is consulted.
+Choose by the role of the evidence in this paper. A control can supply the decisive evidence for a mechanism. A subgroup in which the effect reverses limits the main conclusion even when the complete subgroup table belongs elsewhere. Keep information required by the user or venue in its specified location.
 
-**Length triage.** When a section is too long, cut in this order:
-
-1. Protocol recaps that appear a second time.
-1. Restatements of a result already given in another section.
-1. The second-best baseline, or a case that repeats a pattern.
-1. Detail that belongs in Methods or a supplement, moved rather than cut.
-1. Never the decisive number, the condition under which it holds, or the comparison that makes the claim meaningful.
-
-There is no target length. A section is as long as its claim and its evidence require, and the venue's page limit is the only hard number. What the ranges below are good for is detecting a section that has drifted, not prescribing one:
-
-- **An abstract that exceeds ~200 words** usually restates its own elements.
-- **A sentence over ~35 words** usually holds two assertions.
-- **A paragraph over ~6 sentences** usually holds two points.
-
-If a draft exceeds one of these by a little and every sentence earns its place, keep it. If it exceeds by a lot, the excess is padding, not content.
+**Shorten by function.** Re-read a Results paragraph without sentences that repeat a protocol, enumerate values already shown, or anticipate objections. Restore the explanation, comparison or qualification needed to evaluate the result. When several diagnostic steps resolve an apparent contradiction, give the resolution in the body and point to its verification. Develop the steps in the body if that resolution is itself the discovery. Preserve the underlying evidence and verify the destination of any material moved. Use the space the argument requires within the user's or venue's limits.
 
 ### 10. Make the visual carry the same argument as the text
 
@@ -238,14 +176,11 @@ Everything else — identity, panel composition, color vision, export — is set
 
 The plotting script is part of the evidence: it reads the table the paper prints, asserts that every expected point was plotted, and compares what was drawn to the source arrays. Decisions, worked cases, schematics, rebuilding lost figures, export settings and the reviewer-response procedure: [figure-craft.md](references/figure-craft.md).
 
-### 11. Revise without destroying what others decided
+### 11. Integrate revisions into the manuscript
 
-Applies when the draft is shared, co-authored or under revision.
+Read the affected passage, its evidence and any settled editorial decisions. Preserve accepted wording outside the requested change. When new evidence arrives, identify the existing sentence it supports, changes or qualifies. Rewrite the affected paragraph around the current result. Remove any conclusion the evidence supersedes and any explanation now given twice. Add a separate paragraph when the evidence answers a distinct scientific question.
 
-- **Learn why the text reads as it does before changing it.** Never reintroduce a number or claim that was deliberately removed.
-- **Change a sentence only for a factual error, a broken causal link, an unsupported claim, or an explicitly requested point.** Paraphrasing valid text forces a re-audit of unchanged claims and buries the real change.
-- **Prefer a line-local edit.** If a paragraph must be rebuilt, say why.
-- **Removing content is a normal revision; silently removing someone's recent addition is not.**
+Re-read the surrounding argument after the edit. Update affected headings, captions, cross-references and summary claims. If a reviewer prompted the change, include in the manuscript what a reader needs to judge the study. Explain the response to the reviewer in the response letter when one is requested. Report substantive changes to a shared draft so co-authors can trace them.
 
 ### 12. Mark what you cannot resolve
 
@@ -266,10 +201,9 @@ Run after a full pass, not after every paragraph. Each row is the check, not its
 
 ```
 Argument and padding
-- [ ] Question, answer, warrant and scope each fit in one sentence
-- [ ] Each paragraph serves the paper's answer, its warrant or its scope, and its claim is in its first or second sentence
-- [ ] No opener, meta-comment, recap or intensifier from the section 2 table
-- [ ] No sentence restates the one before it
+- [ ] The question, answer, evidence and scope are identifiable.
+- [ ] Each retained paragraph contributes a finding, a necessary premise, evidence, a boundary or an interpretation.
+- [ ] A sentence repeated elsewhere has a distinct scientific purpose here.
 
 Claims
 - [ ] Every prose number traces to its source: a table, a figure, the source data or a stated derivation
@@ -281,12 +215,12 @@ Structure
 - [ ] Abstract ends on a consequence, not a task list
 - [ ] Introduction carries no protocol
 - [ ] Each Results heading can be turned into a claim
-- [ ] One home per fact; other mentions are pointers
+- [ ] Decisive comparisons and conclusion-changing exceptions are visible in the main text. Full results and checks are traceable where reported.
 - [ ] Contributions list (if any) states capabilities, not components
 
 Language
-- [ ] No clause chain joining two assertions into one sentence
-- [ ] Subject before its qualification; the qualification beside what it limits; past for what was done, present for what holds
+- [ ] The polished prose keeps the author's terminology, register and degree of certainty.
+- [ ] Each condition modifies the intended claim. Consecutive sentences make the comparison or inference clear.
 - [ ] One term per concept, one meaning per symbol, propagated everywhere
 
 Displays

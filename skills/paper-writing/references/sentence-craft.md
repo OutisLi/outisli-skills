@@ -1,10 +1,10 @@
 # Sentence Craft
 
-Before/after pairs for the sentence rules in the main file. Each entry is a pattern; the content of the examples is incidental.
+Use the examples to improve wording while preserving the source claim. Keep the author's terms and the level of certainty the evidence permits.
 
-## 1. Split a clause chain
+## 1. Let sentence length follow the reasoning
 
-A semicolon, a mid-sentence colon or a dash joining two independent clauses is usually two claims sharing one sentence. The second is under-served.
+Prefer a full stop when a semicolon, colon or dash joins independent claims. Keep a qualification with the statement it limits, and preserve punctuation used for an enumeration or a formula. Read the passage continuously to check whether the split makes the reasoning easier to follow.
 
 **Before**
 
@@ -19,11 +19,7 @@ The restriction, and not the approximation itself, is where precision is lost.
 Relaxing the restriction recovers it.
 ```
 
-Keep three forms, which are not chains:
-
-- **List separators**: `ranks 1, 2, 3; widths 64, 96, 192`.
-- **Formula introductions**: `the following conditions fix the interpolant:`.
-- **Parenthetical glosses**: `these two properties, the first structural and the second numerical, are ...`.
+Repeated sentence openings can help a reader compare cases. If they merely recount observations one by one, group the shared result and give the exception its own sentence. For example, `The first run gave a narrow peak. The second run gave a narrow peak. The third run gave a broad peak.` becomes `The first two runs gave narrow peaks. The third gave a broad peak.` Both versions report exactly the same observations.
 
 ## 2. Say what a quantity is before how it is computed
 
@@ -58,21 +54,15 @@ A smaller surviving fraction for the first method than for the second was also r
 
 The second half was an independent comparison with its own citation. Behind a semicolon it reads as a qualification of the first number and gets skipped.
 
-## 4. Replace a stock phrase with the specific relation
+## 4. Choose the verb for the relationship
 
-**Before** (four uses of `in line with` in one supplementary section)
+Read the evidence before replacing a stock phrase. Use a direct verb for what was measured, a comparison for what differed, and a qualified statement for an explanation that remains open. An operation can have a precise technical name even when the same word is vague elsewhere.
 
-```
-...underestimates the deficit by 1.4--2.9 units, in line with the softening of the reference relation reported for similar systems.
-```
+Suppose two independent readings fell after recalibration. The source identifies instrument drift as one possible explanation and contains no test of its cause.
 
-**After**
+> Both readings fell after recalibration. Instrument drift could account for the change.
 
-```
-...underestimates the deficit by 1.4--2.9 units, as expected from the softening of the reference relation reported for similar systems.
-```
-
-Stock phrases are a sign that the relation between two facts was not identified. `in line with`, `consistent with`, `serves as`, `notably`, `importantly` and `additionally` each replace a relation the reader needs. Name it: `as expected from`, `because`, `unlike`, `whereas`.
+This wording reports the observation directly and gives the explanation its warranted uncertainty. Replacing `could account for` with `caused` would introduce a result the study did not establish. Conversely, a mathematical identity or a controlled test that establishes the relationship warrants a direct statement.
 
 ## 5. Delete the pseudo-inference
 
@@ -90,16 +80,11 @@ The method is fast and accurate.
 
 `Therefore` earns its place only when the conclusion needs both premises and is stated in neither.
 
-## 6. Do not personify a method
+## 6. Identify what performs the action
 
-| Personified                                       | Direct                                                               |
-| ------------------------------------------------- | -------------------------------------------------------------------- |
-| `The test probes the model far from equilibrium.` | `We then tested the model far from equilibrium.`                     |
-| `The process takes the system from A to B.`       | `The process advanced the system from A to B, reaching B after ....` |
-| `The metric rewards conservative tuning.`         | `Conservative tuning scored higher on the metric.`                   |
-| `The mechanism prefers narrow channels.`          | `Narrow channels gave lower error.`                                  |
+Use the author as the subject for a deliberate choice, the measured quantity for an observation and the procedure for a defined operation. `The loss assigns twice the weight to positive residuals` is a statement about the objective. `Positive residuals were smaller in the test set` is a statement about outcomes. Choose the version for which the manuscript has evidence.
 
-A method does not test, prefer, take or reward. Name the actor and the action. Where the venue requires impersonal Methods, use the passive (`The model was tested far from equilibrium`) rather than `we`.
+Follow the author's use of first person or the venue's convention for impersonal Methods. A passive construction is useful when the material or procedure is already the subject of the paragraph and the actor adds no information.
 
 ## 7. Front-load the subject
 
@@ -133,18 +118,12 @@ within the stated tolerance.
 
 Three moves: the condition sits before the verb it limits, `through` is repeated to pair the two kinds of evidence, and the reader can now tell that the exemption from per-case adjustment scopes the predictions and not the whole sentence. The move is general — a caveat, a regime, a protocol, or an "in the absence of X" belongs beside the item it restricts, not in the tail of the sentence.
 
-## 9. One term per concept
+## 9. Keep the author's terminology and voice
 
-- Pick the term the field would use. A coined term is a cost; use one only when the paper introduces the concept.
-- Never use two terms for one thing, even where each is locally natural. A full name and its acronym, or two near-synonyms for one component, become one term, propagated to every caption, header and supplement.
-- A term that names a mechanism must match the mechanism. If the expanded form describes a construction the paper no longer uses, change the expansion or the term; do not keep the old word for continuity.
-- Symbols carry one meaning per scope. When a symbol changes role, rename it and find every equation, caption and note that used the old form.
-- Grep the term before declaring a rename done.
+Use terminology already defined in the manuscript. Repetition of a precise name lets readers compare cases without wondering whether a synonym denotes a different object. Follow the field's established terms, including technical words that would be vague in ordinary prose. When the evidence warrants a terminology correction, update its dependent occurrences in text, equations, figures and tables.
 
-## 10. Mechanical consistency
+Use nearby accepted writing, or a sample the author supplied, to judge spelling, pronouns, sentence openings and formality. Preserve a distinctive turn of phrase when a reader can understand it on first reading. Read across paragraph boundaries to catch a string of generic openings, identically staged conclusions or qualifiers separated from their claims.
 
-- One spelling convention throughout, set by the venue.
-- Consistent capitalization in headings and table headers.
-- Consistent unit notation and spacing across text, captions and supplement.
-- A number appearing in three places appears with the same precision and the same rounding.
-- Past tense for what was done, present for what holds, present for what the figures show. A paragraph that switches tense mid-argument reads as two drafts.
+## 10. Verify the wording against the source
+
+Check the action, comparison, direction, units, numbers, notation, references and qualifications after a polish. Keep capitalization and spelling consistent. Use past tense for the work performed and present tense where a figure shows a result or a proposition holds. Changes of tense can express these different functions within one paragraph.

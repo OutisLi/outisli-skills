@@ -31,7 +31,7 @@ One paragraph per step, in this order; merge two steps when the venue's length o
 
 Three rules prevent most introduction problems:
 
-- **Each paragraph opens with its own claim.** A paragraph opening `In addition,` or `Furthermore,` is a continuation and should be merged into the previous one.
+- **Open on the next scientific point.** A link to the previous paragraph is useful when it identifies an unresolved comparison or a change of scope. Merge adjacent paragraphs when they make the same point.
 - **No protocol.** Which datasets, baselines, instruments and aggregation rules belong to Results or Methods. The introduction says what was compared.
 - **Do not enumerate contributions here** if the paper has a contributions list; one sentence naming the main answer, then a pointer.
 
@@ -57,23 +57,17 @@ One bulleted list is the one legitimate enumeration in a paper, and it is exempt
 
 Each subsection owns one claim, named in its heading as a short noun phrase. A heading that cannot be turned into a claim means the subsection holds measurements without a conclusion.
 
-Inside a subsection:
+Order Results by the questions the evidence resolves. State what was tested or observed, the comparison that supports it and the condition that limits it. Give a local interpretation when it helps the reader understand that evidence. Move broader implications and connections to other studies into Discussion.
 
-1. Open with what was tested or found, not with the setup.
-1. Say what the comparison shows before the individual values: which cases agree and within how much, which case is the exception and by how much.
-1. Give the number if the reader needs it to judge the claim, split when the components differ. `The error is higher` becomes `the first error measure is 5% higher and the second is nearly unchanged`; the asymmetry is the finding.
-1. Name the scope: which cases, conditions, baseline.
-1. End on the strongest fact established, not on a recap.
+Summarize a set of measurements by the pattern and any exception that matters. Suppose B gives lower error than A in the primary comparison, and the ordering holds at two alternative thresholds but reverses in the smallest samples. Report the primary comparison and the small-sample reversal together. The full threshold checks can go in a supplementary table. If the question of the paper is whether the ordering depends on the threshold, those same checks are evidence for the main text.
 
-A subsection that reports each value in turn and never states the pattern has not made a claim, however accurate the values. State the pattern, the representative value and the exception; a list of values states none of the three.
+Give enough information to judge the primary result. For an estimated difference this may be its size, units and interval. For a bound it may be the assumptions and the argument that yields it. When a second analysis changes the conclusion, state the disagreement beside the claim it qualifies and point to the full analysis.
 
 ## Discussion
 
-Three questions. Answer each where the paper has something to say about it, and merge them when the answers are short:
+Start from what the findings establish together. Relate that inference to the question in the Introduction and to the prior work it advances or qualifies. Give the reader a specific consequence with its scope.
 
-1. **What was established**, in the terms of the introduction's obstacle, without repeating the Results numbers.
-1. **What it enables**, and what it does not.
-1. **The boundary and the next step**, one sentence per unimplemented extension, ending on the transferable principle rather than on a narrow case.
+A remaining uncertainty earns a sentence when it changes the interpretation or identifies a test that would distinguish plausible explanations. Name the unresolved question and what observation would settle it. End at the supported implication or boundary when the evidence offers no specific next test.
 
 ## Methods
 
